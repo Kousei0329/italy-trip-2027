@@ -342,7 +342,7 @@ R.forEach(r=>L.polyline(r.map(x=>Z[x]),{color:'#d3301c',weight:5,opacity:.8}).ad
 new ResizeObserver(()=>{for(const x of[M1,M2,m])x.invalidateSize()}).observe(document.querySelector('#plan .in'))};c.onload=j.onload=go2;j.onerror=c.onerror=()=>{};document.head.append(j)};
 const startG=k=>{let ok=0;const bad=()=>{if(GM||!ok){GM=0;ok=1;startL();paintMap()}};window.gm_authFailure=()=>{ok=0;bad()};window.__gmap=()=>{if(lon)return;ok=GM=1;paintMap();gdraw('m3',Object.entries(ITC).map(([n,[la,lo]])=>({q:{n,la,lo},b:n,lab:1})),IR.map(r=>r.map(n=>({la:ITC[n][0],lo:ITC[n][1]}))),8)};
 const j=document.createElement('script');j.async=true;j.src='https://maps.googleapis.com/maps/api/js?v=quarterly&language=ja&region=IT&loading=async&callback=__gmap&key='+encodeURIComponent(k);j.onerror=bad;document.head.append(j);setTimeout(()=>{if(!ok)bad()},9000)};
-if(WEB){const j=document.createElement('script');j.src='map-key.js?'+Date.now();j.onload=()=>{const k=String(window.MAP_KEY||'').trim();/^[\w.-]{30,}$/.test(k)?startG(k):startL()};j.onerror=startL;document.head.append(j)}else startL();
+if(WEB){const j=document.createElement('script');j.src='map-key.js?'+Date.now();j.onload=()=>{const k=String(window.MAP_KEY||'').replace(/[^\w-]/g,'');/^[\w-]{30,}$/.test(k)?startG(k):startL()};j.onerror=startL;document.head.append(j)}else startL();
 paintMap();
 
 // 5〜8日目の電車と駅。色は路線図に合わせる。駅の並びから、乗り換えと駅数を計算する
